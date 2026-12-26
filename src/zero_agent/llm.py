@@ -5,7 +5,7 @@ from src.zero_agent.config import API_KEY, MODEL
 API_URL = "https://openrouter.ai/api/v1/chat/completions"
 
 
-def send_message(prompt: str) -> str:
+def send_message(messages: list) -> str:
 
     headers = {
         "Authorization": f"Bearer {API_KEY}",
@@ -14,9 +14,7 @@ def send_message(prompt: str) -> str:
 
     payload = {
         "model": MODEL,
-        "messages": [
-            {"role": "user", "content": prompt}
-        ]
+        "messages": messages
     }
 
     response = httpx.post(
