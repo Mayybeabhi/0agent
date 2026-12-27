@@ -1,7 +1,7 @@
 from src.zero_agent.llm import send_message
 from src.zero_agent.memory import save_memory, load_memory
 from src.zero_agent.context import build_context
-from zero_agent.token_counter import count_tokens
+from src.zero_agent.token_counter import count_tokens
 
 def main():
     messages = load_memory()
