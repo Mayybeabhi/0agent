@@ -1,7 +1,11 @@
 from src.zero_agent.llm import send_message
+from src.zero_agent.memory import save_memory, load_memory
 
 def main():
-    messages=[{"role": "system", "content": "You are 0agent, a helpful AI assistant."}]
+    messages = load_memory()
+
+    if not messages:
+        messages = [{"role": "system", "content": "You are 0Agent, a helpful AI assistant."}]
     print("\nhii, ask me anything!, type 'exit' to quit.\n")
     while True:
         prompt=input("you: ")
@@ -12,6 +16,7 @@ def main():
         answer=send_message(messages)
         messages.append({"role":"assistant", "content": answer})
         print(f"\n0agent: {answer}\n")
+        save_memory(messages)
         
 if __name__=="__main__":
     main()
