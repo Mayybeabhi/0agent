@@ -1,5 +1,7 @@
 from src.zero_agent.llm import send_message
 from src.zero_agent.memory import save_memory, load_memory
+from src.zero_agent.context import build_context
+from zero_agent.token_counter import count_tokens
 
 def main():
     messages = load_memory()
@@ -13,7 +15,8 @@ def main():
             print("0agent: bye!")
             break
         messages.append({"role": "user", "content": prompt})
-        answer=send_message(messages)
+        context = build_context(messages)
+        answer = send_message(context)
         messages.append({"role":"assistant", "content": answer})
         print(f"\n0agent: {answer}\n")
         save_memory(messages)
